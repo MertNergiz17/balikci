@@ -2180,7 +2180,7 @@ if(nb2(12,10,96,32,'‹ Geri',1,'d',14)||kd.includes('escape')){st=hub||'town';h
 try{X.letterSpacing='3px'}catch(e){}T2('◈  '+title+'  ◈',480,26,21,'#e8fffb','center',1,'#19e6cf');try{X.letterSpacing='0px'}catch(e){}
 if(right)T2(right,948,sub?19:26,sub?16:14,rc||'#8fe8ff','right',1);if(sub)T2(sub,948,38,11,'#8fe8ff','right');return 0}
 function travel2(LS,NT,go,NZ){
-const t=T0,mp={x:mx,y:my},i=tab.tz-1,z=ZN[i],zf=FISH.filter(f=>f.z==i),un=S.un.includes(i),cur=i==S.zone,acc=z[2],gt=zf.filter(f=>S.ped[f.id]).length,full=zf.length>0&&gt==zf.length,PX=20,PY=64,PW=608,PH=352;
+const D2N=ZN.length-D2Z,t=T0,mp={x:mx,y:my},i=tab.tz-1,z=ZN[i],zf=FISH.filter(f=>f.z==i),un=S.un.includes(i),cur=i==S.zone,acc=z[2],gt=zf.filter(f=>S.ped[f.id]).length,full=zf.length>0&&gt==zf.length,PX=20,PY=64,PW=608,PH=352;
 pvz(i);bg2(t);
 if(hd2('BÖLGE SEÇ',fm(S.m)+' TL','#ffdc5a',D2N+' bölge · '+FISH.filter(f=>f.z>=D2Z).length+' balık'))return;
 kd.forEach(k=>{if(k=='arrowright'||k=='d')go(1);if(k=='arrowleft'||k=='a')go(-1)});
@@ -2207,7 +2207,6 @@ X.fillStyle='rgba(143,232,255,.25)';X.fillRect(662,96,256,1);
 {X.save();const cx=790,cy=142,r=38,pr=zf.length?gt/zf.length:0;X.lineWidth=7;X.strokeStyle='#1d1a44';X.beginPath();X.arc(cx,cy,r,0,7);X.stroke();if(pr>0){X.shadowColor=full?'#ffd860':acc;X.shadowBlur=12;X.strokeStyle=full?'#ffd860':acc;X.lineCap='round';X.beginPath();X.arc(cx,cy,r,-M.PI/2,-M.PI/2+pr*M.PI*2);X.stroke()}X.restore();
 T2(full?'✔':gt+'/'+zf.length,cx,cy-4,full?28:20,full?'#ffd860':'#fff','center',1);T2('keşif',cx,cy+18,11,'#8fe8ff','center')}
 [['Bölge sırası',(i+1)+' / '+ZN.length,'#e8fffb'],['Balık türü',zf.length+' tür','#e8fffb'],['Durum',cur?'Buradasın':un?'Açık':'Kilitli',cur?'#8cffaa':un?'#8fe8ff':'#ffb0a0'],['Kilit ücreti',un?'Açıldı':fm(z[1])+' TL',un?'#8cffaa':S.m>=z[1]?'#ffdc5a':'#ffb0a0'],['Bölge ödülü',fm(zrw(i))+' TL'+((S.zr||{})[i]?' ✔':''),(S.zr||{})[i]?'#8cffaa':'#ffdc5a']].forEach((r,k)=>{const y=214+k*29;if(k%2==0){ch2(656,y-13,268,26,5);X.fillStyle='rgba(255,255,255,.045)';X.fill()}T2(r[0],668,y,13,'#b9c8ef','left');T2(r[1],912,y,fit2(r[1],130,14,1),r[2],'right',1)});
-T2('Ok tuşları, tekerlek ya da kaydırma ile gez',790,396,10.5,'#7f77b0','center');
 /* balık şeridi */
 pn2(20,424,608,68,acc);
 {const n=zf.length,sp=M.min(80,(PW-60)/M.max(1,n)),x0=PX+PW/2-(n-1)*sp/2;zf.forEach((f,q)=>fish(f,x0+q*sp,451,40,0,!S.ped[f.id]));T2('Bu bölgedeki balıklar · '+gt+' / '+n+' keşfedildi',PX+PW/2,481,11,'#8fe8ff','center')}
@@ -2217,15 +2216,15 @@ if(cur)nb2(bx,by,bw,bh,'📍 Buradasın',0,'d',17);
 else if(!un){if(!S.un.includes(i-1))nb2(bx,by,bw,bh,'Önce '+ZN[i-1][0]+' açılmalı',0,'n',14);else if(nb2(bx,by,bw,bh,'Kilidi Aç',S.m>=z[1],'y',19,fm(z[1])+' TL')){S.m-=z[1];S.un.push(i);setZone(i);P('unlock');sv();st='town';return}}
 else if(nb2(bx,by,bw,bh,'Buraya Git',1,'g',20)){if(i==D2Z){enterD2();return}setZone(i);sv();st='town';return}}
 /* alt şerit: boyut düğmeleri ve bölge kutucukları */
-if(nb2(20,504,96,38,'1. Boyut',1,'d',13)){tab.tz=S.zone<D1?S.zone:NZ;tab.tf=1;return}
-if(nb2(120,504,96,38,'2. Boyut',1,'g',13)){tab.tz=S.zone>=D2Z?S.zone+1:D2Z+1;tab.tf=1;return}
-{const rx=228,rw=712,sp=M.min(30,(rw-4)/NT),cw=sp-3;let hov=-1;
-LS.forEach((q,k)=>{const x=rx+k*sp,y=504,h=38,zz=ZN[q-1],u=S.un.includes(q-1),sl=q==tab.tz,cu=q-1==S.zone,hv=inb(mp,x,y,cw,h);if(hv)hov=q;
+if(nb2(20,500,196,40,'1. Boyut',1,'d',14)){tab.tz=S.zone<D1?S.zone:NZ;tab.tf=1;return}
+if(nb2(20,546,196,40,'2. Boyut',1,'g',14)){tab.tz=S.zone>=D2Z?S.zone+1:D2Z+1;tab.tf=1;return}
+{const rx=228,rw=712,PR=M.ceil(NT/2),sp=rw/PR,cw=sp-5;let hov=-1;
+LS.forEach((q,k)=>{const row=k<PR?0:1,x=rx+(k-row*PR)*sp,y=500+row*46,h=40,zz=ZN[q-1],u=S.un.includes(q-1),sl=q==tab.tz,cu=q-1==S.zone,hv=inb(mp,x,y,cw,h);if(hv)hov=q;
 if(inb(click,x,y,cw,h)){tab.tz=q;tab.tf=1;click=null;P('click')}
 const yy=y-(sl?4:0);ch2(x,yy,cw,h,5);X.fillStyle=u?zz[2]+(sl?'cc':'66'):'#13102a';X.fill();
 X.save();if(sl){X.shadowColor='#ffffff';X.shadowBlur=10}X.strokeStyle=sl?'#ffffff':cu?'#ffd860':hv?'#cfc8ff':u?zz[2]:'#2f2a5a';X.lineWidth=sl||cu?1.8:1;X.stroke();X.restore();
-T2(String(q),x+cw/2,yy+h/2,10,u?'#fff':'#6b6a98','center',1)});
-if(hov>0&&hov!=tab.tz)T2(hov+'. '+ZN[hov-1][0]+(S.un.includes(hov-1)?'':' · 🔒'),rx+rw/2,556,11,'#a9a0d8','center')}
+T2(String(q),x+cw/2,yy+h/2,14,u?'#fff':'#6b6a98','center',1)});
+if(hov>0&&hov!=tab.tz){const hs=hov+'. '+ZN[hov-1][0]+(S.un.includes(hov-1)?'':' · 🔒');T2(hs,790,396,fit2(hs,276,12,1),'#e8fffb','center',1)}else T2('Ok tuşları, tekerlek ya da kaydırma ile gez',790,396,10.5,'#7f77b0','center')}
 }
 function col2(x,t,rows){const ac=x<100?'#19e6cf':x<400?'#9a6bff':'#ff5ac8',y0=104,h=462,w=290;pn2(x,y0,w,h,ac);
 X.save();ch2(x+10,y0+10,w-20,32,8);const g=X.createLinearGradient(x,0,x+w,0);g.addColorStop(0,ac+'55');g.addColorStop(1,ac+'0d');X.fillStyle=g;X.fill();X.strokeStyle=ac;X.globalAlpha=.7;X.lineWidth=1;X.stroke();X.restore();
@@ -2759,7 +2758,7 @@ else{const cap=aqr()*aqh(),full=cap>0&&S.aq.p>=cap-.01&&S.aq.p>=1;T(fm(S.aq.p)+'
 if(btn(652,406,128,30,'📜 Hikaye',1,'n',12)){sv();tab.hk=0;tab.ht=0;st='hikaye';return}
 if(btn(792,406,128,30,'🏠 Ana Menü',1,'d',12)){sv();st='menu';return}
 T('Toplam '+ZN.length+' bölge, '+FISH.length+' balık · Hedef: Kadim Leviathan · Balıkpedia '+Object.keys(S.ped).length+'/'+FISH.length+' · Çanta '+S.bag.length+'/'+S.cap+(S.won?' · Efsane tamamlandı!':''),480,584,13,'#ffd76e','center');gvStar(44-OX*.6,75,34)},
-travel(){const NZ=D1;if(tab.tz==null)tab.tz=S.zone;if(!S.bh)tab.tz=M.min(tab.tz,NZ);const D2=S.bh&&tab.tz>NZ,LS=D2?[...Array(D2N).keys()].map(k=>D2Z+1+k):[...Array(NZ+1).keys()],NT=LS.length,go=d=>{tab.tz=LS[(LS.indexOf(tab.tz)+d+NT)%NT];tab.tf=1;P('click')};
+travel(){const NZ=D1,D2N=ZN.length-D2Z;if(tab.tz==null)tab.tz=S.zone;if(!S.bh)tab.tz=M.min(tab.tz,NZ);const D2=S.bh&&tab.tz>NZ,LS=D2?[...Array(D2N).keys()].map(k=>D2Z+1+k):[...Array(NZ+1).keys()],NT=LS.length,go=d=>{tab.tz=LS[(LS.indexOf(tab.tz)+d+NT)%NT];tab.tf=1;P('click')};
 if(D2){travel2(LS,NT,go,NZ);return}
 if(tab.tz!=NZ)pvz(D2?tab.tz-1:tab.tz);bg();if(back())return;if(click&&click.y<54)click=null;
 kd.forEach(k=>{if(k=='arrowright'||k=='d')go(1);if(k=='arrowleft'||k=='a')go(-1)});
@@ -3638,17 +3637,7 @@ requestAnimationFrame(loop);
 <script>
 /* Yeni sürüm eklemek için: PN dizisinin EN BAŞINA yeni bir {v,d,t,h} ekle (d: tarih ve saat). Eskiler otomatik alta kayar. */
 const PN=[
-{v:'v1.9',d:'7 Aralık 2026',t:'Liderlik tablosu: kazanç, balık sayısı, gün, seri ve başarım sıralaması',h:`<h3>🏆 Liderlik Tablosu</h3><ul>
-<li>Ana menüdeki <b>Liderlik</b> düğmesinden tüm oyuncuların sıralamasını görebilirsin.</li>
-<li>5 sıralama var: Toplam Kazanç, Balık Sayısı, Geçen Gün, En Uzun Seri ve Başarım Sayısı.</li>
-<li>Listeye girmek için hesabınla giriş yapıp bir takma ad seçmen gerekir. Puanların kayıtla birlikte otomatik güncellenir.</li>
-<li>Ana menüdeki hesap düğmesi artık yan yana, kısa yazıyla duruyor.</li></ul>`},
-{v:'v1.8',d:'7 Aralık 2026',t:'E-posta ve şifreyle hesap girişi: kaydın bulutta saklanır, telefon ve bilgisayarda aynı kaydı oynarsın',h:`<h3>☁️ Hesap ve bulut kaydı</h3><ul>
-<li>Ana menüdeki <b>Giriş Yap</b> düğmesinden e-posta ve şifreyle kayıt olabilir ya da giriş yapabilirsin.</li>
-<li>Giriş yaptıktan sonra ilerlemen otomatik olarak buluta kaydedilir. Başka cihazda aynı hesapla girince kaldığın yerden devam edersin.</li>
-<li>İki cihazdaki kayıt birbirinden farklıysa hangisini tutacağını sen seçersin.</li>
-<li>Eski <b>Kayıt Kodu</b> kaldırıldı; yerini hesap girişi aldı.</li></ul>`},
-{v:'v1.7',d:'6 Aralık 2026',t:'Detaylı 2. Boyut arka planları, 61 farklı iskele, açık artırma sınırı, Gemi · Tezgah · Açık Artırma başarımları, Pazar istatistikleri ve 62–70. bölgeler (90 yeni balık, 9 olta, 9 yem, 2 Kadim balık)',h:`<h3>🎨 2. Boyut arka planları detaylandırıldı</h3><ul>
+{v:'v1.7',d:'7 Aralık 2026',t:'Detaylı 2. Boyut arka planları, 61 farklı iskele, açık artırma sınırı, Gemi · Tezgah · Açık Artırma başarımları, Pazar istatistikleri ve 62–70. bölgeler (90 yeni balık, 9 olta, 9 yem, 2 Kadim balık), hesap girişi ve bulut kaydı, liderlik tablosu',h:`<h3>🎨 2. Boyut arka planları detaylandırıldı</h3><ul>
 <li><b>Gökyüzü:</b> Bulutlar artık hacimli ve gölgeli, hava durumuna ve gece/gündüze göre renk değiştiriyor. Güneşin parıltısı ve dönen ışık huzmeleri, ayın halesi ve kraterleri, gece parlayıp sönen haç yıldızlar ve ufukta sis katmanı eklendi.</li>
 <li><b>Su:</b> Derinlik gradyanı, güneş ve ay yansıması, ışık huzmeleri, yayılan halkalar, yükselen kabarcıklar ve kıyıda dalgalı köpük çizgisi eklendi. Açık Deniz ve Derin Okyanus’a beyaz köpüklü dalgalar geldi.</li>
 <li><b>Bölgeler:</b> Göl Kıyısı’na çimen, kır çiçekleri ve huş ağaçları; Dağ Nehri’ne karlı tepeler ve kayalar; Liman İskelesi’ne dönen fener ışığı, kazıklar, sandıklar ve martılar; Açık Deniz’e yelkenliler; Derin Okyanus’a şimşek eklendi. Dağ Nehri, Buzul Koyu, Mistik Bataklık ve Göl Kıyısı’nda uzakta sisli dağ sıraları var.</li></ul>
@@ -3692,6 +3681,20 @@ const PN=[
 <li>62–70. bölge kilitleri, 500’den 580’e kadar her 10 türde bir Balıkpedia hedefleri ve Balıkçı Ekibi için yeni olta başarımları.</li></ul>
 <h3>📊 İstatistikler</h3><ul>
 <li>İstatistikler’e <b>Pazar</b> adlı altıncı sayfa eklendi. Açık Artırma, Tezgah ve Gemi için toplam sayılar, gelirler, ortalamalar ve rekorlar burada görünür. Açık Artırma sütununda bir sonraki artırmaya kalan süre de yazar.</li></ul>
+<h3>☁️ Hesap ve bulut kaydı</h3><ul>
+<li>Ana menüdeki <b>Giriş Yap</b> düğmesinden e-posta ve şifreyle kayıt olabilir ya da giriş yapabilirsin.</li>
+<li>Giriş yaptıktan sonra ilerlemen otomatik olarak buluta kaydedilir. Başka cihazda aynı hesapla girince kaldığın yerden devam edersin.</li>
+<li>İki cihazdaki kayıt birbirinden farklıysa hangisini tutacağını sen seçersin.</li>
+<li>Eski <b>Kayıt Kodu</b> kaldırıldı; yerini hesap girişi aldı.</li></ul>
+<h3>🏆 Liderlik Tablosu</h3><ul>
+<li>Ana menüdeki <b>Liderlik</b> düğmesinden tüm oyuncuların sıralamasını görebilirsin.</li>
+<li>5 sıralama var: Toplam Kazanç, Balık Sayısı, Geçen Gün, En Uzun Seri ve Başarım Sayısı.</li>
+<li>Listeye girmek için hesabınla giriş yapıp bir takma ad seçmen gerekir. Puanların kayıtla birlikte otomatik güncellenir.</li>
+<li>Ana menüdeki hesap düğmesi artık yan yana, kısa yazıyla duruyor.</li></ul>
+<h3>🗺️ 2. Boyut Bölge Seç</h3><ul>
+<li>Alttaki bölge kutucukları iki sıraya ayrıldı; kutucuklar büyüdü ve numaralar daha okunaklı.</li>
+<li>62–70. bölgeler artık Bölge Seç’te görünüyor ve buradan gidilebiliyor.</li>
+<li>Bir kutucuğun üstüne gelince bölgenin adı sağdaki Bölge Bilgisi panelinde yazar.</li></ul>
 <h3>🧰 Genel</h3><ul><li>Oyunun yeni dosyaları v192 olarak adlandırıldı.</li></ul>`},
 {v:'v1.6',d:'6 Aralık 2026',t:'Olta yıpranması, 2. Boyut menüleri, yeni ilan panosu, Görev Terminali, Bölge Seç, Başarımlar ve İstatistikler',h:`<h3>👥 Balıkçılar: olta, yem ve bölge artık aynı</h3><ul>
 <li>Balıkçıların olta seviyesi, yem seviyesi ve çalıştıkları bölge artık <b>birebir aynı bölgeye</b> bağlı. Örneğin Okyanus Oltası takan balıkçı Derin Okyanus’ta, Okyanus Yemi ile avlanır. Önceden 5. seviyeden sonraki oltalar bir sonraki bölgeye kayıyordu.</li>
@@ -4177,7 +4180,7 @@ function modal(html,md){
   closeModal();mode=md;
   const w=document.createElement('div');w.id='bhacc';
   w.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.75);display:flex;padding:12px;overflow:auto;font-family:Georgia,serif;box-sizing:border-box';
-  w.innerHTML='<div style="'+CARD+'">'+html+'</div>';
+  w.innerHTML='<div style="'+CARD+(md=='lb'?';max-width:880px;padding:22px 24px':'')+'">'+html+'</div>';
   document.body.appendChild(w);
   ['keydown','keyup','keypress'].forEach(e=>w.addEventListener(e,v=>v.stopPropagation()));
   return w;
@@ -4332,13 +4335,13 @@ function nameForm(w){
 async function lbLoad(w){
   const col=lbTab,tab=LB_TABS.find(t=>t[0]==col),fmt=tab[3],my=++lbReq;
   const list=w.querySelector('#bhll'),msg=w.querySelector('#bhlm');
-  list.innerHTML='<div style="padding:14px;text-align:center">Yükleniyor…</div>';msg.textContent='';
+  list.innerHTML='<div style="padding:24px;text-align:center;font-size:19px">Yükleniyor…</div>';msg.textContent='';
   try{
     const r=await sb.from('leaderboard').select('user_id,name,earn,fish,day,streak,ach').order(col,{ascending:false}).order('updated_at',{ascending:true}).limit(50);
     if(r.error)throw r.error;
     if(my!=lbReq)return;
     const rows=r.data||[],medal=['🥇','🥈','🥉'];
-    list.innerHTML=rows.length?rows.map((x,i)=>'<div style="display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(230,201,140,.2);font-size:14px;'+(user&&x.user_id==user.id?'background:rgba(255,225,120,.18);':'')+'"><span style="width:36px;text-align:center">'+(medal[i]||('#'+(i+1)))+'</span><span style="flex:1;word-break:break-word">'+esc(x.name)+'</span><b style="color:#ffe178;white-space:nowrap">'+esc(fmt(x[col]))+'</b></div>').join(''):'<div style="padding:14px;text-align:center">Henüz kimse yok. İlk sen ol!</div>';
+    list.innerHTML=rows.length?rows.map((x,i)=>'<div style="display:flex;gap:14px;align-items:center;padding:13px 18px;border-bottom:1px solid rgba(230,201,140,.2);font-size:'+(i<3?22:19)+'px;'+(user&&x.user_id==user.id?'background:rgba(255,225,120,.18);':i%2?'background:rgba(255,255,255,.03);':'')+'"><span style="width:58px;text-align:center;font-size:'+(i<3?30:19)+'px;font-weight:bold;color:#e6c98c">'+(medal[i]||('#'+(i+1)))+'</span><span style="flex:1;word-break:break-word'+(i<3?';font-weight:bold':'')+'">'+esc(x.name)+'</span><b style="color:#ffe178;white-space:nowrap">'+esc(fmt(x[col]))+'</b></div>').join(''):'<div style="padding:24px;text-align:center;font-size:19px">Henüz kimse yok. İlk sen ol!</div>';
     if(!user){msg.textContent='Listeye girmek için hesap açıp giriş yapmalısın.';return}
     const me=await sb.from('leaderboard').select('name,'+col).eq('user_id',user.id).maybeSingle();
     if(my!=lbReq)return;
@@ -4352,9 +4355,9 @@ async function lbLoad(w){
 }
 function lbOpen(){
   if(!configured||!libOK){view();return}
-  const w=modal('<div style="'+TTL+'">🏆 Liderlik Tablosu</div><div id="bhlt" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div><div id="bhll" style="max-height:40vh;overflow:auto;border:2px solid #8a6234;border-radius:8px;background:#150b05"></div><div id="bhlm" style="min-height:20px;font-size:13px;margin:8px 0;color:#ffe9a0"></div><div id="bhlb" style="display:flex;gap:8px;flex-wrap:wrap"></div>','lb');
+  const w=modal('<div style="'+TTL+';font-size:32px;margin-bottom:14px">🏆 Liderlik Tablosu</div><div id="bhlt" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div><div id="bhll" style="max-height:64vh;min-height:200px;overflow:auto;border:3px solid #8a6234;border-radius:10px;background:#150b05"></div><div id="bhlm" style="min-height:24px;font-size:18px;margin:12px 0;color:#ffe9a0;text-align:center"></div><div id="bhlb" style="display:flex;gap:8px;flex-wrap:wrap"></div>','lb');
   const T=w.querySelector('#bhlt'),B=w.querySelector('#bhlb');
-  const tabs=()=>{T.innerHTML='';LB_TABS.forEach(t=>{const b=document.createElement('button'),on=t[0]==lbTab;b.textContent=t[1]+' '+t[2];b.style.cssText='flex:1 1 auto;padding:7px 8px;font:bold 13px Georgia,serif;color:#fff6dc;border-radius:8px;cursor:pointer;border:2px solid '+(on?'#ffe178':'#8a6234')+';background:'+(on?'#7a4f2b':'#4a2f1a');b.onclick=()=>{lbTab=t[0];tabs();lbLoad(w)};T.appendChild(b)})};
+  const tabs=()=>{T.innerHTML='';LB_TABS.forEach(t=>{const b=document.createElement('button'),on=t[0]==lbTab;b.textContent=t[1]+' '+t[2];b.style.cssText='flex:1 1 auto;padding:11px 12px;font:bold 17px Georgia,serif;color:#fff6dc;border-radius:8px;cursor:pointer;border:2px solid '+(on?'#ffe178':'#8a6234')+';background:'+(on?'#7a4f2b':'#4a2f1a');b.onclick=()=>{lbTab=t[0];tabs();lbLoad(w)};T.appendChild(b)})};
   const mk=(txt,bg,fn)=>{const b=document.createElement('button');b.textContent=txt;b.style.cssText=BTN+'background:'+bg;b.onclick=fn;B.appendChild(b)};
   mk('🔄 Yenile','#3f7d3a',()=>lbLoad(w));
   if(user)mk('✏️ Adı Değiştir','#7a4f2b',()=>nameForm(w));else mk('☁️ Giriş Yap','#7a4f2b',view);
