@@ -2686,7 +2686,7 @@ function pick(){if(S.kbaitEq&&S.kbait&&S.kbait[S.kbaitEq]>0){const kf=FB[S.kbait
 function cast(){if(!(S.rods[S.rod]>0)){toast('Olta kırık! Dükkanda tamir ettir veya başka bir olta kuşan.','#ff8278');return}if(S.baits[S.bait]<=0){const i=S.baits.findIndex((v,j)=>v>0&&(S.zone>=D2Z||j<D1));if(i<0){toast('Yemin kalmadı! Dükkandan yem al.','#ff8278');return}S.bait=i}let w=rnd(3,8)/(BAIT[S.bait][2]*(1+.06*M.min(ROD[S.rod][1],gr(S.zone)+1)+.15*sp()));if(S.wx=='r')w/=1.35;if(ev(2))w/=3;w/=stm();if(stmI())w=.05;if(S.pa&&S.pa.id=='tea'&&S.pa.n>0)w=.05;Object.assign(fx,{st:'cast',t:0,wait:w,bx:rnd(470,570),by:rnd(430,520)});P('cast')}
 function hook(){const f=chestPick()||orePick()||pick(),p=M.random()**(ev(0)?.3:S.wx=='o'?.8:1.5);let kg=f.k0+(f.k1-f.k0)*p;kg=+(kg<10?kg.toFixed(2):kg.toFixed(1));const pw=f.kad||f.or!=null?null:pwTake();if(pw=='sup'){kg*=1.5;kg=+(kg<10?kg.toFixed(2):kg.toFixed(1))}if(bedBf()=='kg2'){kg*=2;kg=+(kg<10?kg.toFixed(2):kg.toFixed(1))}if(trOn('t_ped')){kg*=1.15;kg=+(kg<10?kg.toFixed(2):kg.toFixed(1))}if(f.kad&&S.kbaitEq==f.id&&S.kbait&&S.kbait[f.id]>0){S.kbait[f.id]--;if(S.kbait[f.id]<=0)S.kbaitEq=null}else S.baits[S.bait]--;const lv=f.id=='leviathan'||!!f.kad,g=shuf(S.zone>=D2Z?[...GC2]:[...GC]).slice(0,lv?10:pw=='cof'?1:[1,1,2,2,3,4,5][f.ch?[1,2,3,4][f.ct]:f.t]);Object.assign(fx,{fish:f,pos:p,kg,games:g,gi:0,pause:0,st:'fight',t:0,sg:null});fx.pw=pw;if((pw=='nzr'||bedBf()=='nomg'||(trOn('t_str')&&M.random()<.1))&&!lv){done(1);return}fx.mg=g[0](forg(f),f.d);P('hit')}
 function broke(){if(!(S.rods[S.rod]>0))toast('Olta kırıldı! Dükkanda tamir ettir.','#ff8278')}
-function done(ok){const t0=S.tot|0,z0=S.zone;done0(ok);const dn=(S.tot|0)-t0;if(dn>0){S.zk=S.zk||{};S.zk[z0]=(S.zk[z0]|0)+dn;sv()}}
+function done(ok){const t0=S.tot|0,z0=S.zone;done0(ok);const dn=(S.tot|0)-t0;if(dn>0){S.zk=S.zk||{};S.zk[z0]=(S.zk[z0]|0)+dn;const td=bhTodayKey(),wk=bhWeekKey();if(!S.df||S.df.d!=td)S.df={d:td,c:0};S.df.c=(S.df.c|0)+dn;if(!S.wf||S.wf.w!=wk)S.wf={w:wk,c:0};S.wf.c=(S.wf.c|0)+dn;sv();if(window.bhDailyPush)bhDailyPush(S,1)}}
 function done0(ok){fx.st='res';fx.ok=ok;fx.saved=0;if(ok&&fx.fish.or!=null){const f=fx.fish;if(S.bag.length<S.cap)S.bag.push({id:f.id,kg:1,pos:0});else toast('Çanta dolu! Maden sığmadı.','#ffa08c');fx.n=1;rdec(1);S.tot=(S.tot|0)+1;P('chest');sv();broke();return}if(ok&&fx.fish.kad){const f=fx.fish;S.kad=S.kad||{};if(!S.kad[f.id])S.kad[f.id]={b:fx.kg,s:0};fx.n=1;rdec(100);S.tot=(S.tot|0)+1;S.str=(S.str|0)+1;S.bs=M.max(S.bs|0,S.str);P('catch7');cel={f,t:0,tr:7};sv();broke();return}if(ok){const f=fx.fish,r=f.ch?{c:1,b:0}:S.ped[f.id]||(S.ped[f.id]={c:0,b:0});fx.nw=f.ch?0:!r.c;if(f.ch){S.chs=(S.chs|0)+1;S.cht=S.cht||[0,0,0,0];S.cht[f.ct|0]++;if(f.ct>=2)toast((f.ct==3?'💎 ':'🏆 ')+f.n+' yakaladın!',f.cl)}else{r.c++;r.b=M.max(r.b,fx.kg)}fx.n=f.ch?1:pwN();rdec(wearW(f)*fx.n);fx.dbl=fx.n>1;for(let q=1;q<fx.n;q++){r.c++;S.tot=(S.tot|0)+1;}if(fx.n==10)toast('🌊 Dev Sürü: 10 balık birden!','#9efcff');else if(fx.n==5)toast('🕸️ Bereket Ağı: 5 balık birden!','#7ff0ff');else if(fx.n==3)toast('🐟 3’lü balık: 3 balık birden!','#ff9ae8');else if(fx.n==2)toast('🎣 Çift balık: 2 balık birden!','#ffe178');fx.lg=f.id=='leviathan'&&!S.won;if(f.id=='leviathan')S.won=1;if(!f.ch){const v=pr(f,fx.pos);if(v>((S.bv&&S.bv.v)||0))S.bv={id:f.id,v,kg:fx.kg}}S.tot=(S.tot|0)+1;S.str=(S.str|0)+(fx.n>1?fx.n:1);S.bs=M.max(S.bs|0,S.str);P(f.ch?'chest':'catch'+M.min(6,f.t));if(!f.ch&&f.t>=4)cel={f,t:0,tr:M.min(6,f.t)};if(fx.nw)setTimeout(()=>P('newfish'),f.t>=5?2400:700)}else{fx.lost=S.str|0;if(sgi()){if(fx.lost>0)fx.saved=1}else if(fx.lost>0&&sgn()>0)startSave('fight');else S.str=0;P('fail')}broke()}
 const fresh=()=>(bo=0,{st:'idle',t:0,wait:5,bx:520,by:480,fish:null,games:[],gi:0,mg:null,pause:0});
 function fishing(dt){const F=fx,ui=F.st=='idle'||F.st=='wait',av=BAIT.map((_,i)=>i).filter(i=>S.baits[i]>0&&(S.zone>=D2Z||i<D1)),bw=(bo?av.map((_,k)=>[BX()+118+(k%7)*110,546-(k/7|0)*56,106,52]):[]).concat([[BX(),549,110,40]]);F.t+=dt;
@@ -3579,6 +3579,7 @@ hub=null;scene();rain();hud2();
 if(nb2(20,126,250,78,'🎣  BALIK TUT',1,'g',24)){fx=fresh();st='fish';return}
 {const a=.25+.2*M.sin(t*3);X.save();X.strokeStyle='rgba(34,240,216,'+a+')';X.lineWidth=2;ch2(16,122,258,86,9);X.stroke();X.restore()}
 if(nb2(20,214,250,44,'📍 '+ZN[S.zone][0],1,'d',14)){st='travel';tab.tz=S.zone<D1?S.zone:S.zone+1;return}
+drawDailyLb(1);
 /* sağ: görevler, güçlendiriciler, diğer */
 {const g=S.gv.a,x=690,y=92,w=250,h=92,hv=inb({x:mx,y:my},x,y,w,h);
 gl2(x,y,w,h,hv?18:8,'#3dffa0',hv?1:.6,12);
@@ -3599,6 +3600,87 @@ const ti=[['🏘️','Binalar',bagF?'Çanta dolu! Pazarda sat':'Dükkan · Pazar
 for(let i=0;i<6;i++){const q=ti[i];if(tl2(23+i*154,474,144,100,q[0],q[1],q[2],q[3],q[5],t)){if(q[4]=='boats'&&!boatOk){toast('🔒 Sal 35. bölgede ('+ZN[34][0]+') açılır!','#ffe178');return}st=q[4];return}}}
 }
 
+let _bhSec=-1,_bhTd='',_bhWk='',_bhDLeft='',_bhWLeft='';
+function _bhTick(){
+  const sec=(Date.now()/1000)|0;
+  if(sec===_bhSec)return;
+  _bhSec=sec;
+  const n=new Date(),y=n.getFullYear(),mo=n.getMonth(),da=n.getDate();
+  _bhTd=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(da).padStart(2,'0');
+  const diff=(n.getDay()+6)%7,mon=new Date(y,mo,da-diff);
+  _bhWk=mon.getFullYear()+'-'+String(mon.getMonth()+1).padStart(2,'0')+'-'+String(mon.getDate()).padStart(2,'0');
+  const mid=new Date(y,mo,da+1,0,0,0,0),ds=Math.max(0,((mid-n)/1000)|0);
+  _bhDLeft=String((ds/3600)|0).padStart(2,'0')+':'+String(((ds%3600)/60)|0).padStart(2,'0')+':'+String(ds%60).padStart(2,'0');
+  const nMon=new Date(y,mo,da-diff+7,0,0,0,0),ws=Math.max(0,((nMon-n)/1000)|0),wd=(ws/86400)|0,wh=((ws%86400)/3600)|0,wm=((ws%3600)/60)|0,wsc=ws%60;
+  _bhWLeft=wd>0?(wd+'g '+String(wh).padStart(2,'0')+':'+String(wm).padStart(2,'0')):(String(wh).padStart(2,'0')+':'+String(wm).padStart(2,'0')+':'+String(wsc).padStart(2,'0'));
+}
+const bhTodayKey=()=>{_bhTick();return _bhTd};
+const bhWeekKey=()=>{_bhTick();return _bhWk};
+const bhMidnightLeft=()=>{_bhTick();return _bhDLeft};
+const bhWeekLeft=()=>{_bhTick();return _bhWLeft};
+function bhLocalDaily(){const td=bhTodayKey();if(!S)return 0;if(!S.df||S.df.d!=td)S.df={d:td,c:0};return S.df.c|0}
+function bhLocalWeekly(){const wk=bhWeekKey(),td=bhTodayKey();if(!S)return 0;if(!S.wf||S.wf.w!=wk){const init=(!S.wf&&S.df&&S.df.d==td)?(S.df.c|0):0;S.wf={w:wk,c:init}}return S.wf.c|0}
+let bhLbMode='d';
+function drawDailyLb(dim2){
+  _bhTick();
+  const td=_bhTd,wk=_bhWk,lc=bhLocalDaily(),wc=bhLocalWeekly(),uid=window._bhUid||null,isW=bhLbMode==='w';
+  const st_=window._bhDaily||(window._bhDaily={rows:[],wrows:[],day:td,week:wk,err:'',needCol:0,loading:0,ts:0,uid:null});
+  if(window.bhDailyFetch&&(st_.day!==td||st_.week!==wk||st_.uid!==uid||Date.now()-st_.ts>20000)&&!st_.loading)window.bhDailyFetch(false);
+  const baseRows=isW?(st_.wrows&&st_.wrows.length?st_.wrows:[{name:'Sen',c:wc,me:1}]):(st_.rows&&st_.rows.length?st_.rows:[{name:'Sen',c:lc,me:1}]);
+  const myCur=isW?wc:lc;
+  const rows=baseRows.map(r=>r.me?{...r,c:Math.max(r.c|0,myCur)}:r).sort((a,b)=>(b.c-a.c)).slice(0,3);
+  const leftStr=isW?_bhWLeft:_bhDLeft;
+  if(!dim2){
+    const x=636,y=444,w=300,h=124,hv=inb({x:mx,y:my},x,y,w,h);
+    panel(x,y,w,h,hv?'#ffe178':'#e6c98c');
+    T('🏆 Sıralama',x+12,y+15,13,'#ffe178','left',1);
+    const bx1=x+142,bx2=x+214,by=y+6,bw1=68,bw2=74,bh=18;
+    RR(bx1,by,bw1,bh,5,!isW?'#7a4f2b':'#26150a',!isW?'#ffe178':'#8a6234');T('Günlük',bx1+bw1/2,by+9,10,!isW?'#ffe178':'#d9b878','center',!isW);
+    RR(bx2,by,bw2,bh,5,isW?'#7a4f2b':'#26150a',isW?'#ffe178':'#8a6234');T('Haftalık',bx2+bw2/2,by+9,10,isW?'#ffe178':'#d9b878','center',isW);
+    T(isW?'Pzt – Paz 00:00':'Bugün · 00:00',x+12,y+33,10,'#d9b878','left');
+    T('⏳ '+leftStr,x+w-12,y+33,11,'#8cffaa','right',1);
+    X.fillStyle='rgba(230,201,140,.28)';X.fillRect(x+12,y+43,w-24,1);
+    for(let i=0;i<3;i++){
+      const ry=y+48+i*24,r=rows[i];
+      if(r){
+        RR(x+12,ry,w-24,21,6,r.me?'rgba(255,225,120,.18)':'rgba(0,0,0,.22)',r.me?'#ffe178':0);
+        T(['🥇','🥈','🥉'][i]+' '+String(r.name||'Oyuncu').slice(0,15),x+20,ry+10.5,12,r.me?'#ffe178':'#fff6dc','left',r.me);
+        T(Number(r.c||0).toLocaleString('tr-TR')+' 🐟',x+w-20,ry+10.5,12,'#8cffaa','right',1);
+      }else if(i===rows.length&&!uid){
+        T('☁️ 3 kişilik liste için giriş yap',x+w/2,ry+10.5,11,'#bed2eb','center');
+      }
+    }
+    if(inb(click,bx1,by,bw1,bh)){click=null;P('click');bhLbMode='d';return}
+    if(inb(click,bx2,by,bw2,bh)){click=null;P('click');bhLbMode='w';return}
+    if(inb(click,x,y,w,h)){click=null;P('click');if(!uid&&window.bhOpen)bhOpen();else if(st_.needCol)toast('Supabase SQL: daily_fish, daily_date, weekly_fish, weekly_date ekle.','#ffe178');else if(window.bhDailyFetch){window.bhDailyFetch(true);toast('🔄 Sıralama yenilendi!','#8cffaa')}}
+  }else{
+    const x=20,y=268,w=250,h=164,hv=inb({x:mx,y:my},x,y,w,h);
+    ch2(x,y,w,h,10);X.fillStyle='rgba(10,6,34,.82)';X.fill();X.strokeStyle=hv?'#22f0d8':'rgba(34,240,216,.55)';X.lineWidth=1.5;X.stroke();
+    T2('🏆 Sıralama',x+10,y+16,12,'#22f0d8','left',1);
+    const bx1=x+104,bx2=x+172,by=y+7,bw1=64,bw2=68,bh=18;
+    ch2(bx1,by,bw1,bh,4);X.fillStyle=!isW?'rgba(34,240,216,.24)':'rgba(255,255,255,.06)';X.fill();X.strokeStyle=!isW?'#22f0d8':'#4a3e88';X.lineWidth=1;X.stroke();
+    T2('Günlük',bx1+bw1/2,by+9,10,!isW?'#ffe178':'#8fe8ff','center',!isW);
+    ch2(bx2,by,bw2,bh,4);X.fillStyle=isW?'rgba(34,240,216,.24)':'rgba(255,255,255,.06)';X.fill();X.strokeStyle=isW?'#22f0d8':'#4a3e88';X.lineWidth=1;X.stroke();
+    T2('Haftalık',bx2+bw2/2,by+9,10,isW?'#ffe178':'#8fe8ff','center',isW);
+    T2(isW?'Pzt – Paz 00:00':'Bugün · 00:00',x+10,y+35,10,'#8fe8ff','left');
+    T2('⏳ '+leftStr,x+w-10,y+35,10,'#3dffa0','right',1);
+    X.fillStyle='rgba(34,240,216,.28)';X.fillRect(x+10,y+45,w-20,1);
+    for(let i=0;i<3;i++){
+      const ry=y+52+i*36,r=rows[i];
+      if(r){
+        ch2(x+10,ry,w-20,30,6);X.fillStyle=r.me?'rgba(34,240,216,.18)':'rgba(255,255,255,.05)';X.fill();
+        if(r.me){X.strokeStyle='#22f0d8';X.lineWidth=1;X.stroke()}
+        T2(['🥇','🥈','🥉'][i]+' '+String(r.name||'Oyuncu').slice(0,13),x+18,ry+15,12,r.me?'#ffe178':'#e8fffb','left',r.me);
+        T2(Number(r.c||0).toLocaleString('tr-TR')+' 🐟',x+w-18,ry+15,12,'#3dffa0','right',1);
+      }else if(i===rows.length&&!uid){
+        T2('☁️ Giriş yap (3 kişi)',x+w/2,ry+15,11,'#8fe8ff','center');
+      }
+    }
+    if(inb(click,bx1,by,bw1,bh)){click=null;P('click');bhLbMode='d';return}
+    if(inb(click,bx2,by,bw2,bh)){click=null;P('click');bhLbMode='w';return}
+    if(inb(click,x,y,w,h)){click=null;P('click');if(!uid&&window.bhOpen)bhOpen();else if(st_.needCol)toast('Supabase SQL: daily_fish, daily_date, weekly_fish, weekly_date ekle.','#ffe178');else if(window.bhDailyFetch){window.bhDailyFetch(true);toast('🔄 Sıralama yenilendi!','#3dffa0')}}
+  }
+}
 const scrn={
 boats(){
 const t=T0,B=S.boat||(S.boat={bucket:0,fisher:0,bag:[],t:0});B.bag=B.bag||[];
@@ -4993,6 +5075,7 @@ if(!S.aq.t.length){T(S.un.includes(4)?'Henüz yok':'🔒 Kilitli',920,326,13,'#c
 else{const cap=aqr()*aqh(),full=cap>0&&S.aq.p>=cap-.01&&S.aq.p>=1;T(fm(S.aq.p)+' TL'+(full?' · DOLU':''),920,326,14,full?'#ffb878':'#ffdc5a','right',1);RR(652,338,268,10,5,'#283246');if(S.aq.p>0&&cap>0)RR(652,338,268*M.min(1,S.aq.p/cap),10,5,full?'#e6a23c':'#5adc6e');if(btn(652,354,268,32,'Geliri Topla',S.aq.p>=1,'g',14))aqc()}}else{panel(636,306,300,86);if(btn(652,320,76,58,'🏠 Ev',1,'n',14))toast('🏠 Ev yakında açılacak.','#ffe178');if(btn(738,320,182,58,'📖 Kadim Balıklar Kitabı',1,'y',12)){tab.kb=0;st='kitap';return}}
 if(btn(652,406,128,30,'📜 Hikaye',1,'n',12)){sv();tab.hkMenu=1;tab.hk=0;tab.ht=0;st='hikaye';return}
 if(btn(792,406,128,30,'🏠 Ana Menü',1,'d',12)){sv();st='menu';return}
+drawDailyLb(0);
 T('Toplam '+ZN.length+' bölge, '+FISH.length+' balık · Hedef: Kadim Leviathan · Balıkpedia '+Object.keys(S.ped).length+'/'+FISH.length+' · Çanta '+S.bag.length+'/'+S.cap+(S.won?' · Efsane tamamlandı!':''),480,584,13,'#ffd76e','center');gvStar(44-OX*.6,75,34)},
 travel(){const NZ=D1,D2N=ZN.length-D2Z;if(tab.tz==null)tab.tz=S.zone;if(!S.bh)tab.tz=M.min(tab.tz,NZ);const D2=S.bh&&tab.tz>NZ,LS=D2?[...Array(D2N).keys()].map(k=>D2Z+1+k):[...Array(NZ+1).keys()],NT=LS.length,go=d=>{tab.tz=LS[(LS.indexOf(tab.tz)+d+NT)%NT];if(D2)tab.tp2=tab.tz>80?1:0;tab.tf=1;P('click')};
 if(D2){travel2(LS,NT,go,NZ);return}
@@ -6860,7 +6943,7 @@ function statsOf(d){
 function localStats(){try{return statsOf(JSON.parse(LS.g(KEY)||'null'))}catch(e){return statsOf(null)}}
 /* kayıt buluta gittiğinde puanları da güncelle (en fazla dakikada bir) */
 function lbPush(data,force){
-  if(!sb||!user)return;const n=Date.now();if(!force&&n-lbLast<60000)return;lbLast=n;
+  if(!sb||!user)return;bhDailyPush(data,force);const n=Date.now();if(!force&&n-lbLast<60000)return;lbLast=n;
   try{sb.from('leaderboard').update({...statsOf(data),updated_at:new Date().toISOString()}).eq('user_id',user.id).then(()=>{},()=>{})}catch(e){}
 }
 async function lbSaveName(name){
@@ -6922,6 +7005,79 @@ function lbOpen(){
   if(user)lbPush(JSON.parse(LS.g(KEY)||'null'),1);
   lbLoad(w);
 }
+
+/* ---------- Günlük & Haftalık 3 Kişilik Sıralama ---------- */
+window._bhUid=null;
+window._bhDaily={rows:[],wrows:[],day:'',week:'',err:'',needCol:0,loading:0,ts:0,uid:null};
+function bhTodayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function bhWeekStr(){const d=new Date(),diff=(d.getDay()+6)%7,m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-diff);return m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0')}
+function bhDailyLocalCount(){try{if(typeof bhLocalDaily==='function')return bhLocalDaily();const d=JSON.parse(LS.g(KEY)||'null');const td=bhTodayStr();return d&&d.df&&d.df.d==td?(d.df.c|0):0}catch(e){return 0}}
+function bhWeeklyLocalCount(){try{if(typeof bhLocalWeekly==='function')return bhLocalWeekly();const d=JSON.parse(LS.g(KEY)||'null');const wk=bhWeekStr();return d&&d.wf&&d.wf.w==wk?(d.wf.c|0):0}catch(e){return 0}}
+async function bhDailyPush(data,force){
+  if(!sb||!user)return;
+  const td=bhTodayStr(),wk=bhWeekStr();
+  let dc=0,wc=0;
+  try{dc=data&&data.df&&data.df.d==td?(data.df.c|0):bhDailyLocalCount()}catch(e){dc=bhDailyLocalCount()}
+  try{wc=data&&data.wf&&data.wf.w==wk?(data.wf.c|0):bhWeeklyLocalCount()}catch(e){wc=bhWeeklyLocalCount()}
+  try{
+    const st_=window._bhDaily;
+    if(st_&&st_.rows&&st_.rows.length)st_.rows=st_.rows.map(r=>r.me?{...r,c:dc}:r).sort((a,b)=>b.c-a.c).slice(0,3);
+    if(st_&&st_.wrows&&st_.wrows.length)st_.wrows=st_.wrows.map(r=>r.me?{...r,c:wc}:r).sort((a,b)=>b.c-a.c).slice(0,3);
+    await sb.from('leaderboard').update({daily_fish:dc,daily_date:td,weekly_fish:wc,weekly_date:wk,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+  }catch(e){}
+}
+async function bhDailyFetch(force){
+  const st_=window._bhDaily,td=bhTodayStr(),wk=bhWeekStr(),lc=bhDailyLocalCount(),wc=bhWeeklyLocalCount();
+  if(!sb||!user){
+    st_.uid=null;st_.day=td;st_.week=wk;st_.ts=Date.now();st_.needCol=0;
+    st_.rows=[{name:'Sen',c:lc,me:1}];
+    st_.wrows=[{name:'Sen',c:wc,me:1}];
+    return;
+  }
+  if(st_.loading)return;
+  if(!force&&st_.day===td&&st_.week===wk&&st_.uid===user.id&&Date.now()-st_.ts<20000)return;
+  st_.loading=1;
+  try{
+    let r=await sb.from('leaderboard').select('user_id,name,daily_fish,daily_date,weekly_fish,weekly_date,updated_at');
+    if(r.error){
+      const msg=String(r.error.message||''),code=String(r.error.code||'');
+      if(code=='42703'||code=='PGRST204'||/daily_fish|daily_date|weekly_fish|weekly_date|column/i.test(msg)){
+        st_.needCol=1;
+        const r2=await sb.from('leaderboard').select('user_id,name,updated_at').order('updated_at',{ascending:false}).limit(3);
+        if(!r2.error&&r2.data){
+          st_.rows=r2.data.map(x=>({name:x.name,c:x.user_id==user.id?lc:0,me:x.user_id==user.id?1:0})).sort((a,b)=>b.c-a.c).slice(0,3);
+          st_.wrows=r2.data.map(x=>({name:x.name,c:x.user_id==user.id?wc:0,me:x.user_id==user.id?1:0})).sort((a,b)=>b.c-a.c).slice(0,3);
+        }
+      }else{st_.err='Bağlantı hatası'}
+    }else{
+      st_.needCol=0;st_.err='';
+      const raw=r.data||[];
+      let meRow=raw.find(x=>x.user_id==user.id);
+      if(meRow&&((meRow.daily_date!==td&&lc>0)||(meRow.daily_date===td&&lc>(meRow.daily_fish|0))||(meRow.weekly_date!==wk&&wc>0)||(meRow.weekly_date===wk&&wc>(meRow.weekly_fish|0)))){
+        bhDailyPush(null,1);
+      }
+      st_.rows=raw.map(x=>{
+        const isMe=x.user_id==user.id?1:0;
+        let cnt=x.daily_date===td?(x.daily_fish|0):0;
+        if(isMe)cnt=Math.max(cnt,lc);
+        return {name:x.name,c:cnt,me:isMe,u:x.updated_at||''};
+      }).sort((a,b)=>(b.c-a.c)||(a.u<b.u?-1:1)).slice(0,3);
+      st_.wrows=raw.map(x=>{
+        const isMe=x.user_id==user.id?1:0;
+        let cnt=x.weekly_date===wk?(x.weekly_fish|0):0;
+        if(isMe)cnt=Math.max(cnt,wc);
+        return {name:x.name,c:cnt,me:isMe,u:x.updated_at||''};
+      }).sort((a,b)=>(b.c-a.c)||(a.u<b.u?-1:1)).slice(0,3);
+      if(!st_.rows.some(x=>x.me)&&st_.rows.length<3){st_.rows.push({name:lbName||'Sen',c:lc,me:1});st_.rows.sort((a,b)=>b.c-a.c)}
+      if(!st_.wrows.some(x=>x.me)&&st_.wrows.length<3){st_.wrows.push({name:lbName||'Sen',c:wc,me:1});st_.wrows.sort((a,b)=>b.c-a.c)}
+    }
+    st_.day=td;st_.week=wk;st_.uid=user.id;st_.ts=Date.now();
+  }catch(e){}
+  st_.loading=0;
+}
+window.bhDailyFetch=bhDailyFetch;
+window.bhDailyPush=bhDailyPush;
+
 window.bhLb=()=>lbOpen();
 
 window.bhOpen=()=>view();
@@ -6935,10 +7091,10 @@ if(sb){
   sb.auth.onAuthStateChange((ev,sess)=>{
     const u=sess&&sess.user||null;
     if(u&&(!user||user.id!=u.id)){
-      user=u;
-      setTimeout(()=>{syncPull();if(mode=='acc')view()},0);
+      user=u;window._bhUid=u.id;window._bhDaily.ts=0;
+      setTimeout(()=>{syncPull();bhDailyFetch(1);if(mode=='acc')view()},0);
     }else if(!u&&user){
-      user=null;ready=0;halted=0;stat='';
+      user=null;window._bhUid=null;window._bhDaily.ts=0;ready=0;halted=0;stat='';
       if(timer){clearTimeout(timer);timer=0}
       setTimeout(()=>{if(mode=='acc')view()},0);
     }else if(u){user=u}
