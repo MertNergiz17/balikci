@@ -7088,13 +7088,13 @@ else if(kzBetUI(g,250,380,460,'🃏 Dağıt'))bjDeal()}
 /* ---- Crash (2. Boyut) ---- */
 const CRMIN=1e8,crS=()=>S.cr||(S.cr={p:0,w:0,net:0,best:0,bmx:0});
 let crg=null;
-function crNew(){const o=crg;crg={ph:'bet',bet:o?cl(M.floor(o.bet),0,M.floor(S.m)):CRMIN,auto:o?o.auto:0,hist:o?o.hist:[],t:0,cp:1,cm:1,cashed:0,cashM:0,lb:0,pay:0,wt:0,kp:0}}
+function crashNew(){const o=crg;crg={ph:'bet',bet:o?cl(M.floor(o.bet),0,M.floor(S.m)):CRMIN,auto:o?o.auto:0,hist:o?o.hist:[],t:0,cp:1,cm:1,cashed:0,cashM:0,lb:0,pay:0,wt:0,kp:0}}
 function crRoll(){if(M.random()<.04)return 1;return M.min(1000,M.max(1.01,M.floor((.96/(1-M.random()))*100)/100))}
 const crM=t=>M.exp(.085*t+.0035*t*t);
 function crStart(){const g=crg;if(g.bet<CRMIN||g.bet>S.m)return;S.m-=g.bet;g.lb=g.bet;sv();g.ph='fly';g.t=0;g.cm=1;g.cashed=0;g.cashM=0;g.pay=0;g.wt=0;g.kp=0;g.cp=crRoll();P('coin')}
 function crCash(){const g=crg;if(g.ph!='fly'||g.cashed||g.cm>=g.cp)return;g.cashed=1;g.cashM=M.floor(g.cm*100)/100;g.pay=M.floor(g.lb*g.cashM);S.m+=g.pay;const s=crS();s.p++;s.w++;s.net+=g.pay-g.lb;s.best=M.max(s.best,g.pay-g.lb);s.bmx=M.max(s.bmx||0,g.cashM);P('win');toast('🚀 '+g.cashM.toFixed(2)+'x bozduruldu! +'+fm(g.pay-g.lb)+' TL kâr','#8cffaa');sv()}
 function crEnd(){const g=crg;g.ph='res';g.hist.unshift(g.cp);g.hist=g.hist.slice(0,10);if(!g.cashed){const s=crS();s.p++;s.net-=g.lb;P('fail');toast('💥 '+g.cp.toFixed(2)+'x’te patladı! -'+fm(g.lb)+' TL','#ff8278');sv()}}
-function crScreen(){if(gyLk()||!d2Kz()){st='casino';return}if(!crg)crNew();const g=crg,fly=g.ph=='fly';if(kzBg('🚀 Crash','#ff7a3d',fly))return;
+function crScreen(){if(gyLk()||!d2Kz()){st='casino';return}if(!crg)crashNew();const g=crg,fly=g.ph=='fly';if(kzBg('🚀 Crash','#ff7a3d',fly))return;
 if(fly){g.t+=dt_;g.cm=crM(g.t);if(g.auto>0&&!g.cashed&&g.cm>=g.auto&&g.auto<g.cp){g.cm=g.auto;crCash()}if(g.cm>=g.cp){g.cm=g.cp;crEnd()}else if(g.cashed){g.wt+=dt_;if(g.wt>=2.2)crEnd()}}
 /* Sol büyük grafik paneli */
 kzPn(16,64,616,326,'#ff7a3d');
